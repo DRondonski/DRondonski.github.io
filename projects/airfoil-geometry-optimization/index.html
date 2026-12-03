@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Multi Objective Bayesian Optimization for Subsonic Airfoil Design · David Rondon</title>
-  <meta name="description" content="Mechanical engineering student with a minor in Biology, focused on propulsion, CFD, and aerospace systems with experience in fields such as Structural Engineering and Management." />
-  <meta name="keywords" content="rocket propulsion, CFD, OpenFOAM, aerospace engineering, nozzle design" />
+  <meta name="description" content="A Georgia Tech VIP research project that shifted from a plan for Bayesian optimization to generating and evaluating morphing airfoil profiles in OpenFOAM." />
+  <meta name="keywords" content="morphing airfoils, NACA 4412, NASA SC(2)-0714, OpenFOAM, CFD, Bayesian optimization" />
   <meta property="og:title" content="Multi Objective Bayesian Optimization for Subsonic Airfoil Design" />
-  <meta property="og:description" content="Mechanical engineering student with a minor in Biology, focused on propulsion, CFD, and aerospace systems with experience in fields such as Structural Engineering and Management." />
+  <meta property="og:description" content="From a plan for Bayesian optimization to a morphing airfoil study using Python geometry generation and OpenFOAM." />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,7 +19,7 @@
 <header class="site-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo">
-      <img src="/img/dr-logo.png" class="logo-img" alt="DR logo" />
+      <img src="/img/dr-logo.jpg" class="logo-img" alt="DR logo" />
       <span class="logo-slash">/</span>
       <span class="logo-text">David Rondon</span>
     </a>
@@ -52,9 +52,9 @@
         <span class="article-date">Spring 2026 to Present</span>
       </div>
       <h1 class="article-title">Multi Objective Bayesian Optimization for Subsonic Airfoil Design</h1>
-      <p class="article-subtitle">Python generative airfoil pipeline with ML optimization, CFD evaluation, and wind tunnel validation.</p>
+      <p class="article-subtitle">A Georgia Tech VIP project that evolved from a Bayesian optimization plan into a morphing airfoil study in OpenFOAM.</p>
       <div class="article-tags">
-        <span class="ctag">Machine Learning</span><span class="ctag">Airfoils</span><span class="ctag">CFD</span><span class="ctag">Python</span><span class="ctag">Optimization</span>
+        <span class="ctag">Morphing Airfoils</span><span class="ctag">OpenFOAM</span><span class="ctag">Python</span><span class="ctag">Bayesian Optimization</span>
       </div>
     </div>
   </header>
@@ -94,25 +94,32 @@
   <ul>
     <li><a href="#overview">Overview</a></li>
     <li><a href="#motivation">Motivation</a></li>
-    <li><a href="#my-engineering-contribution">My Engineering Contribution</a></li>
+    <li><a href="#research-structure">Our Original Plan</a></li>
+    <li><a href="#my-engineering-contribution">What We Actually Did</a></li>
+    <li><a href="#openfoam-setup">OpenFOAM Setup</a></li>
     <li><a href="#my-management-contribution">My Management Contribution</a></li>
-    <li><a href="#research-structure">Research Structure</a></li>
     <li><a href="#outcome">Outcome</a></li>
   </ul>
 </nav>
     </aside>
     <div class="article-body">
       <h2 id="overview">Overview</h2>
-<p>This work is part of a <strong>Georgia Tech VIP research program</strong> centered on airfoil geometry generation, aerodynamic performance evaluation, and iterative design improvement. I coordinate the Python and ML optimization, CFD, and wind tunnel workstreams while leading the Python team developing the master geometry generation pipeline.</p>
+<p>My team and I started this <strong>Georgia Tech VIP research project</strong> with a plan to use multi objective Bayesian optimization for subsonic airfoil design. The work evolved into a more focused CFD study of airfoil profiles that morph from the NACA 4412 to the NASA SC(2)-0714.</p>
 <h2 id="motivation">Motivation</h2>
 <p>Airfoil design often becomes slow when geometry creation, analysis, and comparison are disconnected. A workflow that links those steps makes it possible to evaluate more ideas, learn faster, and iterate with better structure.</p>
-<h2 id="my-engineering-contribution">My Engineering Contribution</h2>
-<p>I led development on the Python side of the workflow, helping create a system that:</p>
+<h2 id="research-structure">Our Original Plan</h2>
+<p>We planned to generate airfoil geometry in Python, evaluate each design with CFD, and use Bayesian optimization to select new designs to test against multiple aerodynamic objectives. The Python pipeline generated four digit NACA profiles and exported STL geometry for CFD. Wind tunnel testing was part of the plan for validating the simulation results.</p>
+<h2 id="my-engineering-contribution">What We Actually Did</h2>
 <ul>
-<li>Accepts the four digits that define a <strong>NACA four digit airfoil</strong></li>
-<li>Generates the corresponding airfoil profile automatically</li>
-<li>Converts the generated profile to STL geometry for CFD analysis</li>
-<li>Supports rapid iteration for optimization and comparison studies</li>
+<li><strong>Built the original geometry combiner.</strong> I wrote a Python tool that combined profiles from the NACA four digit and five digit families.</li>
+<li><strong>Expanded the geometry workflow.</strong> We extended the tool to blend a four digit NACA profile with a supercritical airfoil. We chose the <strong>NACA 4412</strong> and <strong>NASA SC(2)-0714</strong> as endpoints, giving us a way to generate intermediate shapes for CFD evaluation.</li>
+<li><strong>Ran and reviewed the OpenFOAM cases.</strong> I analyzed the simulation conditions for the airfoils and identified changes needed in the near wall mesh and time stepping.</li>
+</ul>
+<h2 id="openfoam-setup">OpenFOAM Setup</h2>
+<ul>
+<li><strong>Near wall mesh:</strong> I identified a need to revise the target <var>y</var><sup>+</sup>, which measures the distance from the airfoil surface to the first cell center in wall units.</li>
+<li><strong>Time step:</strong> I identified a need to revise the Courant number (CFL) limit. The Courant number compares how far the flow moves during a time step with the local cell size.</li>
+<li><strong>Time discretization:</strong> I switched the OpenFOAM time scheme from <code>Euler</code> to <code>backward</code>, moving from first order to second order time discretization.</li>
 </ul>
 <h2 id="my-management-contribution">My Management Contribution</h2>
 <p>I coordinate the connected research workstreams and keep the team aligned to milestones by:</p>
@@ -120,16 +127,9 @@
 <li>Using an Excel Gantt chart to track progress, dependencies, and upcoming deliverables</li>
 <li>Coordinating team communication and follow through using Microsoft Teams</li>
 </ul>
-<h2 id="research-structure">Research Structure</h2>
-<p>The broader research effort combined four connected parts:</p>
-<ul>
-<li>Parametric geometry generation</li>
-<li>Optimization and search logic</li>
-<li>CFD aerodynamic evaluation</li>
-<li>Wind tunnel testing for physical validation</li>
-</ul>
 <h2 id="outcome">Outcome</h2>
-<p>This ongoing research brings geometry generation, optimization, CFD, and physical validation into one repeatable workflow. The immediate outcome is a master codebase that can turn compact airfoil inputs into simulation ready geometry while supporting faster, more structured design iteration.</p>
+<p>The work delivered a geometry pipeline for generating intermediate profiles between two distinct airfoil families and an OpenFOAM case review that identified changes to the mesh and time stepping.</p>
+<img src="/img/devower-logo-white.png" alt="DEVOWER" width="140" height="44" loading="lazy" />
 
     </div>
   </div>

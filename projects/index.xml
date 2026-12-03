@@ -8,11 +8,11 @@
     <lastBuildDate>Wed, 02 Sep 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://drondonski.github.io/projects/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Airfoil Geometry Optimization via Machine Learning &amp; CFD</title>
+      <title>Multi Objective Bayesian Optimization for Subsonic Airfoil Design</title>
       <link>https://drondonski.github.io/projects/airfoil-geometry-optimization/</link>
       <pubDate>Sun, 01 Feb 2026 00:00:00 +0000</pubDate>
       <guid>https://drondonski.github.io/projects/airfoil-geometry-optimization/</guid>
-      <description>Python and machine learning optimization, CFD evaluation, and wind tunnel validation for generative NACA airfoil design.</description>
+      <description>A Georgia Tech VIP project that evolved from a Bayesian optimization plan into an OpenFOAM study of profiles morphing between the NACA 4412 and NASA SC(2)-0714.</description>
     </item>
     <item>
       <title>Ice Accretion Modeling on Airfoil Surfaces Using LEWICE &amp; OpenFOAM</title>
